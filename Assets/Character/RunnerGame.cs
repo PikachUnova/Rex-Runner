@@ -26,7 +26,7 @@ public class RunnerGame : MonoBehaviour
     public GameObject scoreScreen;
     public GameObject startScreen;
 
-    void Start()
+    void Awake()
     {
         if (runnerGame != null && runnerGame != this)
         {
@@ -36,6 +36,7 @@ public class RunnerGame : MonoBehaviour
         DontDestroyOnLoad(this);
         runnerGame = this;
 
+        highScore = PlayerPrefs.GetInt("HighestScore", 0);
         scoreText.text = "Score: " + score;
         highScoreText.text = "High Score: " + highScore;
         startScreen.SetActive(true);
@@ -68,6 +69,7 @@ public class RunnerGame : MonoBehaviour
     public void GameOver()
     {
         highScoreText.text = "High Score: " + highScore;
+        highScoreResultText.text = "High Score: " + highScore;
         gameOverScreen.SetActive(true);
         scoreScreen.SetActive(false);
         CheckHighScore();
@@ -78,6 +80,9 @@ public class RunnerGame : MonoBehaviour
         if (score > highScore)
         {
             highScore = score;
+            PlayerPrefs.SetInt("HighestScore", highScore);
+            PlayerPrefs.Save();
+
             highScoreText.text = "High Score: " + highScore;
             highScoreResultText.text = "High Score: " + highScore;
             newRecordText.text = "New Record!";
